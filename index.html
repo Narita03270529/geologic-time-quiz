@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>地質時代 年表配置クイズ — 地球史の主要な出来事</title>
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>地質時代 年表配置クイズ</h1>
+  <p class="subtitle">地球誕生から現在までの主要な出来事を、正しい年代の位置にドラッグして年表に配置しよう</p>
+</header>
+
+<main>
+  <div class="mode-tabs">
+    <button class="mode-tab active" data-mode="timeline">① 年表配置クイズ</button>
+    <button class="mode-tab" data-mode="sequence">② 時代・紀の並べ替えクイズ</button>
+  </div>
+
+  <section id="mode-timeline" class="mode-panel active">
+    <div class="toolbar">
+      <button id="btn-check" class="btn primary">✓ 答え合わせ</button>
+      <button id="btn-reset" class="btn">↺ もう一度</button>
+      <span id="score-display"></span>
+    </div>
+
+    <div class="tray" id="tray">
+      <span class="tray-empty-hint">出来事のカードをドラッグして下の年表に配置してください</span>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-svg-wrap">
+        <svg class="timeline-svg" id="timeline-svg"></svg>
+        <div id="timeline-slots"></div>
+      </div>
+    </div>
+
+    <div class="era-legend" id="era-legend"></div>
+
+    <div class="timeline-note">
+      ※ 年代はいずれも研究・文献により幅があるおおよその目安値です。各時代の帯の幅は実際の年代の長さではなく、
+      その時代に含まれる出来事の数に応じて表示しています（各出来事の上のオレンジ色の数字が実際のおおよその年代です）。
+      答え合わせ後、各アイコンをタップすると詳しい解説が見られます。
+    </div>
+  </section>
+
+  <section id="mode-sequence" class="mode-panel">
+    <div class="toolbar">
+      <button id="seq-btn-check" class="btn primary">✓ 答え合わせ</button>
+      <button id="seq-btn-reset" class="btn">↺ もう一度</button>
+      <span id="seq-score-display"></span>
+    </div>
+
+    <div class="tray" id="seq-tray">
+      <span class="tray-empty-hint">カードをドラッグして、古い順（左から右）に並べてください</span>
+    </div>
+
+    <div class="seq-wrap" id="seq-wrap"></div>
+
+    <div class="timeline-note">
+      ※ 先カンブリア時代（冥王代・太古代・原生代）は代の区分を出さず1つのブロックとして扱い、
+      顕生代の12の紀と合わせて全13個を古い順に並べ替えます。答え合わせ後、各カードをタップすると詳しい年代が見られます。
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>地質時代区分・年代値は国際年代層序表などを参考にした簡略版です。学習用途を目的としており、最新の研究により数値は更新される場合があります。</p>
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-body" id="modal-body"></div>
+    <button class="modal-close" id="modal-close">閉じる</button>
+  </div>
+</div>
+
+<script src="data.js?v=14"></script>
+<script src="app.js?v=14"></script>
+</body>
+</html>
